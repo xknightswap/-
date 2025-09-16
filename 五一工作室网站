@@ -1,0 +1,791 @@
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>五一工作室 - 专业加密货币技术服务团队</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        // 配置Tailwind自定义主题
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#165DFF',
+                        secondary: '#0FC6C2',
+                        dark: '#0F172A',
+                        darker: '#0A0F1C',
+                        light: '#E2E8F0',
+                        gold: '#D4AF37', // 新增金色，用于LOGO和强调
+                    },
+                    fontFamily: {
+                        inter: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-gradient {
+                background-clip: text;
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+            }
+            .bg-grid {
+                background-image: radial-gradient(rgba(22, 93, 255, 0.1) 1px, transparent 1px);
+                background-size: 20px 20px;
+            }
+            .animate-float {
+                animation: float 6s ease-in-out infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-20px); }
+                100% { transform: translateY(0px); }
+            }
+            .logo-hover {
+                transition: transform 0.3s ease, filter 0.3s ease;
+            }
+            .logo-hover:hover {
+                transform: scale(1.05);
+                filter: brightness(1.1);
+            }
+        }
+    </style>
+</head>
+<body class="font-inter bg-dark text-light antialiased">
+    <!-- 导航栏 -->
+    <header id="navbar" class="fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- 新LOGO -->
+                <a href="#" class="flex items-center space-x-2 logo-hover">
+                    <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/b26fcc40b26d41319ec28388f0818d83.png~tplv-a9rns2rl98-24:720:720.png?rk3s=1fb89129&x-expires=1758599086&x-signature=%2Bes1exG9BHQpxCab09ET6Pz76BY%3D" 
+                         alt="五一工作室LOGO" 
+                         class="w-12 h-12 rounded-lg object-contain">
+                    <span class="text-white font-bold text-xl tracking-wide">五一工作室</span>
+                </a>
+                
+                <!-- 桌面导航 -->
+                <nav class="hidden md:flex items-center space-x-8">
+                    <a href="#about" class="text-light hover:text-primary transition-colors">关于我们</a>
+                    <a href="#services" class="text-light hover:text-primary transition-colors">我们的服务</a>
+                    <a href="#cases" class="text-light hover:text-primary transition-colors">成功案例</a>
+                    <a href="#contact" class="text-light hover:text-primary transition-colors">联系我们</a>
+                    <a href="#" class="text-white bg-primary hover:bg-primary/90 px-5 py-2 rounded-lg transition-all hover:shadow-lg hover:shadow-primary/20">注册</a>
+                </nav>
+                
+                <!-- 语言切换 -->
+                <div class="hidden md:block">
+                    <a href="#" class="text-light hover:text-primary transition-colors">EN</a>
+                </div>
+                
+                <!-- 移动端菜单按钮 -->
+                <button id="menuBtn" class="md:hidden text-white focus:outline-none">
+                    <i class="fa fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobileMenu" class="md:hidden hidden bg-darker border-t border-gray-800">
+            <div class="container mx-auto px-4 py-3 space-y-3">
+                <a href="#about" class="block text-light hover:text-primary transition-colors py-2">关于我们</a>
+                <a href="#services" class="block text-light hover:text-primary transition-colors py-2">我们的服务</a>
+                <a href="#cases" class="block text-light hover:text-primary transition-colors py-2">成功案例</a>
+                <a href="#contact" class="block text-light hover:text-primary transition-colors py-2">联系我们</a>
+                <a href="#" class="block text-white bg-primary hover:bg-primary/90 px-5 py-2 rounded-lg text-center transition-all">注册</a>
+                <div class="pt-2">
+                    <a href="#" class="text-light hover:text-primary transition-colors">EN</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="relative min-h-screen flex items-center pt-20 overflow-hidden bg-grid">
+        <div class="absolute inset-0 bg-gradient-to-b from-darker/80 to-dark/90 z-0"></div>
+        
+        <!-- 装饰元素 -->
+        <div class="absolute top-1/4 right-1/4 w-64 h-64 bg-primary/20 rounded-full filter blur-3xl animate-float"></div>
+        <div class="absolute bottom-1/3 left-1/3 w-80 h-80 bg-secondary/20 rounded-full filter blur-3xl animate-float" style="animation-delay: 2s"></div>
+        
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10 py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-8">
+                    <div>
+                        <h1 class="text-[clamp(2.5rem,5vw,4rem)] font-bold leading-tight">
+                            <span class="bg-gradient-to-r from-primary to-secondary text-gradient">专业加密货币</span>
+                            <br>技术服务团队
+                        </h1>
+                        <p class="mt-6 text-lg text-gray-300 max-w-xl">
+                            提供全方位区块链解决方案，助力您在加密货币领域把握机遇，实现业务增长与技术创新。
+                        </p>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#services" class="bg-primary hover:bg-primary/90 text-white px-8 py-3 rounded-lg font-medium transition-all hover:shadow-lg hover:shadow-primary/20 flex items-center gap-2">
+                            了解服务 <i class="fa fa-arrow-right"></i>
+                        </a>
+                        <a href="#contact" class="bg-transparent border border-primary text-primary hover:bg-primary/10 px-8 py-3 rounded-lg font-medium transition-all">
+                            联系我们
+                        </a>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <p class="text-gray-400 mb-4">我们的优势</p>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i class="fa fa-shield"></i>
+                                </div>
+                                <span>安全可靠</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i class="fa fa-rocket"></i>
+                                </div>
+                                <span>技术领先</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i class="fa fa-users"></i>
+                                </div>
+                                <span>专业团队</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i class="fa fa-globe"></i>
+                                </div>
+                                <span>全球服务</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i class="fa fa-lock"></i>
+                                </div>
+                                <span>隐私保护</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <div class="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                    <i class="fa fa-check-circle"></i>
+                                </div>
+                                <span>全程服务</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="relative z-10 rounded-xl overflow-hidden border border-gray-800 shadow-2xl shadow-primary/5 transform hover:scale-[1.02] transition-transform">
+                        <img src="https://picsum.photos/id/180/800/600" alt="区块链技术可视化展示" class="w-full h-auto">
+                        <div class="absolute inset-0 bg-gradient-to-t from-dark/80 to-transparent flex items-end">
+                            <div class="p-6">
+                                <span class="inline-block px-3 py-1 bg-primary/20 text-primary rounded-full text-sm mb-3">超过100+成功案例</span>
+                                <h3 class="text-xl font-semibold">为全球客户提供专业区块链解决方案</h3>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- 悬浮元素 -->
+                    <div class="absolute -bottom-6 -left-6 bg-darker p-4 rounded-lg border border-gray-800 shadow-lg animate-float">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-green-500/20 flex items-center justify-center text-green-500">
+                                <i class="fa fa-line-chart text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">项目增长率</p>
+                                <p class="text-white font-bold">+247%</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="absolute -top-4 -right-4 bg-darker p-4 rounded-lg border border-gray-800 shadow-lg animate-float" style="animation-delay: 1s">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary">
+                                <i class="fa fa-users text-xl"></i>
+                            </div>
+                            <div>
+                                <p class="text-gray-400 text-sm">全球客户</p>
+                                <p class="text-white font-bold">100+</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 滚动指示器 -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce">
+            <span class="text-gray-400 text-sm mb-2">向下滚动</span>
+            <i class="fa fa-chevron-down text-primary"></i>
+        </div>
+    </section>
+
+    <!-- 关于我们 -->
+    <section id="about" class="py-20 bg-darker relative overflow-hidden">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">关于我们</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">专业加密货币技术服务团队</h2>
+                <p class="text-gray-300">五一工作室成立于2019年，拥有多年行业经验，汇聚顶尖技术人才，为全球客户提供全方位区块链解决方案。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-3 text-white">五一工作室简介</h3>
+                        <p class="text-gray-300">
+                            五一工作室成立于2019年，是一家拥有多年行业经验的专业加密货币技术服务团队。我们汇聚顶尖技术人才，致力于为全球客户提供全方位的区块链解决方案，包括代币开发、智能合约审计、DeFi产品设计和社区运营等一站式服务。
+                        </p>
+                    </div>
+                    
+                    <div>
+                        <p class="text-gray-300">
+                            凭借深厚的技术积累和敏锐的市场洞察，我们帮助客户在快速发展的加密货币领域把握机遇，实现业务增长和技术创新，已成功为上百个项目提供专业服务。
+                        </p>
+                    </div>
+                    
+                    <div class="pt-4">
+                        <h3 class="text-xl font-semibold mb-4 text-white">我们的核心价值</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-dark p-4 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-3">
+                                    <i class="fa fa-cogs"></i>
+                                </div>
+                                <h4 class="font-medium mb-2">专业团队</h4>
+                                <p class="text-gray-400 text-sm">顶尖区块链技术人才，丰富行业经验</p>
+                            </div>
+                            <div class="bg-dark p-4 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-3">
+                                    <i class="fa fa-lightbulb-o"></i>
+                                </div>
+                                <h4 class="font-medium mb-2">技术领先</h4>
+                                <p class="text-gray-400 text-sm">掌握前沿区块链技术，提供创新解决方案</p>
+                            </div>
+                            <div class="bg-dark p-4 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-3">
+                                    <i class="fa fa-handshake-o"></i>
+                                </div>
+                                <h4 class="font-medium mb-2">全程服务</h4>
+                                <p class="text-gray-400 text-sm">从项目规划到上线运营的全流程支持</p>
+                            </div>
+                            <div class="bg-dark p-4 rounded-lg border border-gray-800 hover:border-primary/50 transition-colors">
+                                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary mb-3">
+                                    <i class="fa fa-heart-o"></i>
+                                </div>
+                                <h4 class="font-medium mb-2">客户至上</h4>
+                                <p class="text-gray-400 text-sm">以客户需求为中心，提供定制化服务</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="relative">
+                    <div class="aspect-video rounded-xl overflow-hidden">
+                        <img src="https://picsum.photos/id/160/800/450" alt="五一工作室团队工作场景" class="w-full h-full object-cover">
+                    </div>
+                    
+                    <div class="absolute -bottom-8 -left-8 bg-darker p-6 rounded-lg border border-gray-800 shadow-xl max-w-xs">
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="text-primary">
+                                <i class="fa fa-quote-left text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">客户评价</h4>
+                                <p class="text-gray-400 text-sm">来自全球客户的反馈</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-300 mb-4">"五一工作室的专业服务帮助我们成功发行了代币，并提供了全面的社区运营支持，项目上线后获得了超出预期的市场反响。"</p>
+                        <div class="flex items-center gap-3">
+                            <img src="https://picsum.photos/id/64/100/100" alt="客户头像" class="w-10 h-10 rounded-full object-cover">
+                            <div>
+                                <p class="font-medium">张明</p>
+                                <p class="text-gray-400 text-sm">某区块链项目创始人</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务板块 -->
+    <section id="services" class="py-20 bg-dark relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">我们的服务</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">全方位区块链解决方案</h2>
+                <p class="text-gray-300">我们提供从代币开发到社区运营的一站式服务，满足您在加密货币领域的各种需求。</p>
+            </div>
+            
+            <!-- 服务分类标签 -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="service-tab active px-5 py-2 rounded-full bg-primary text-white">全部服务</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">代币开发</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">DeFi产品</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">社区运营</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">安全审计</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">资产找回</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">媒体宣传</button>
+                <button class="service-tab px-5 py-2 rounded-full bg-darker hover:bg-primary/10 transition-colors">设计服务</button>
+            </div>
+            
+            <!-- 服务卡片 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 代币开发服务 -->
+                <div class="service-card bg-darker rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fa fa-coins text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">代币开发服务</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>定制化代币发行方案，支持各类代币标准(ERC-20, ERC-721等)</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>专业的项目白皮书撰写服务，突出项目价值与技术亮点</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>定制化项目官网设计与开发，展现专业品牌形象</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>全方位媒体宣传方案，提升项目知名度与影响力</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary mt-6 font-medium hover:text-primary/80 transition-colors">
+                            了解更多 <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- DeFi产品开发 -->
+                <div class="service-card bg-darker rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fa fa-university text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">DeFi产品开发</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>定制化去中心化金融产品设计与开发</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>安全可靠的智能合约开发与审计服务</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>去中心化交易所开发，支持多种交易模式</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>流动性挖矿机制设计与实施，激励用户参与</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary mt-6 font-medium hover:text-primary/80 transition-colors">
+                            了解更多 <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 社区运营服务 -->
+                <div class="service-card bg-darker rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fa fa-comments text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">社区运营服务</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>加密货币项目社区建设和用户增长服务</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>推特增粉、电报炸群、微信炸群等推广服务</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>高质量内容创作，提升品牌影响力</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>对接行业意见领袖，扩大项目影响力</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary mt-6 font-medium hover:text-primary/80 transition-colors">
+                            了解更多 <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 安全审计服务 -->
+                <div class="service-card bg-darker rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fa fa-shield text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">安全审计服务</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>全面的智能合约安全审计，确保代码安全可靠</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>专业代码漏洞检测服务，提前发现潜在风险</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>提供安全资格证书，增强项目可信度</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>持续安全监控，及时响应新出现的安全威胁</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary mt-6 font-medium hover:text-primary/80 transition-colors">
+                            了解更多 <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 媒体宣传服务 -->
+                <div class="service-card bg-darker rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fa fa-bullhorn text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">媒体宣传服务</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>海内外媒体宣发，扩大项目全球影响力</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>推特号出售及账号运营服务</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>各钱包平台头像简介上传优化</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>推广视频制作，提升品牌形象</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary mt-6 font-medium hover:text-primary/80 transition-colors">
+                            了解更多 <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 设计服务 -->
+                <div class="service-card bg-darker rounded-xl overflow-hidden border border-gray-800 hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5 group">
+                    <div class="p-6">
+                        <div class="w-14 h-14 rounded-lg bg-primary/20 flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-white transition-all">
+                            <i class="fa fa-paint-brush text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">设计创意服务</h3>
+                        <ul class="space-y-2 text-gray-300">
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>PPT制作、MG动画制作等多媒体设计</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>老照片修复、壁纸制作、头像设计</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>专业LOGO设计，塑造品牌形象</span>
+                            </li>
+                            <li class="flex items-start gap-2">
+                                <i class="fa fa-check text-green-500 mt-1"></i>
+                                <span>定制化视觉设计方案，满足多样化需求</span>
+                            </li>
+                        </ul>
+                        <a href="#contact" class="inline-flex items-center gap-2 text-primary mt-6 font-medium hover:text-primary/80 transition-colors">
+                            了解更多 <i class="fa fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 成功案例 -->
+    <section id="cases" class="py-20 bg-darker relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">成功案例</span>
+                <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">我们的客户项目</h2>
+                <p class="text-gray-300">已成功为全球上百个项目提供专业服务，帮助客户在加密货币领域实现业务增长。</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 案例1 -->
+                <div class="bg-dark rounded-xl overflow-hidden border border-gray-800 group hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://picsum.photos/id/1/600/400" alt="代币发行项目案例" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-xs mb-3">代币发行</span>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">DeFi代币发行项目</h3>
+                        <p class="text-gray-400 mb-4">为客户定制ERC-20代币发行方案，包括智能合约开发、白皮书撰写和上线后社区运营。</p>
+                        <a href="#" class="text-primary hover:text-primary/80 font-medium inline-flex items-center gap-1">
+                            查看详情 <i class="fa fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 案例2 - 牌照代办服务 -->
+                <div class="bg-dark rounded-xl overflow-hidden border border-gray-800 group hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://picsum.photos/id/20/600/400" alt="海外基金会牌照代办案例" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-secondary/10 text-secondary rounded-full text-xs mb-3">牌照代办</span>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">海外基金会牌照代办</h3>
+                        <p class="text-gray-400 mb-4">海外基金会和MSB牌照代办服务，真实可查，时间短，业务熟练，已帮助50+客户完成合规流程。</p>
+                        <a href="#" class="text-primary hover:text-primary/80 font-medium inline-flex items-center gap-1">
+                            查看详情 <i class="fa fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- 案例3 -->
+                <div class="bg-dark rounded-xl overflow-hidden border border-gray-800 group hover:border-primary/50 transition-all hover:shadow-lg hover:shadow-primary/5">
+                    <div class="aspect-video overflow-hidden">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/code_assistant/f46685ee08514e7282273adb18918f2e~tplv-a9rns2rl98-image.image?rcl=202509161116085E158114D6FFAF3C9F5F&amp;rk3s=8e244e95&amp;rrcfp=e75484ac&amp;x-expires=1758597370&amp;x-signature=HsnEZsLxK3QtlL5IVximgczhhcI%3D" alt="智能合约审计案例" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <span class="inline-block px-3 py-1 bg-green-500/10 text-green-500 rounded-full text-xs mb-3">安全审计</span>
+                        <h3 class="text-xl font-semibold mb-2 group-hover:text-primary transition-colors">智能合约安全审计</h3>
+                        <p class="text-gray-400 mb-4">为去中心化金融项目提供全面的智能合约审计服务，发现并修复多个潜在安全漏洞。</p>
+                        <a href="#" class="text-primary hover:text-primary/80 font-medium inline-flex items-center gap-1">
+                            查看详情 <i class="fa fa-arrow-right text-sm"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#contact" class="inline-block bg-transparent border border-primary text-primary hover:bg-primary/10 px-8 py-3 rounded-lg font-medium transition-all">
+                    查看更多案例
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我们 -->
+    <section id="contact" class="py-20 bg-dark relative">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <span class="inline-block px-4 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">联系我们</span>
+                    <h2 class="text-[clamp(1.8rem,4vw,2.5rem)] font-bold mb-6">与我们取得联系</h2>
+                    <p class="text-gray-300 mb-8">无论您有任何疑问或需求，我们的团队都将随时为您提供专业支持和解决方案。</p>
+                    
+                    <div class="space-y-6 mb-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+                                <i class="fa fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">邮箱</h3>
+                                <p class="text-gray-400">发送邮件咨询相关服务</p>
+                                <a href="mailto:socialtoken51@gmail.com" class="text-primary hover:text-primary/80 mt-1 inline-block hover:underline">socialtoken51@gmail.com</a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+                                <i class="fa fa-weixin"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">微信</h3>
+                                <p class="text-gray-400">添加微信获取一对一咨询</p>
+                                <p class="text-primary mt-1 font-medium">vipgzs188</p>
+                                <p class="text-gray-400 text-sm mt-1">长按复制微信号添加好友</p>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+                                <i class="fa fa-twitter"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">推特</h3>
+                                <p class="text-gray-400">关注我们的推特获取最新资讯</p>
+                                <a href="https://x.com/socialtoken_51" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 mt-1 inline-block hover:underline flex items-center gap-1">
+                                    @socialtoken_51 <i class="fa fa-external-link text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-4">
+                            <div class="w-12 h-12 rounded-full bg-primary/20 flex items-center justify-center text-primary flex-shrink-0">
+                                <i class="fa fa-telegram"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold mb-1">电报</h3>
+                                <p class="text-gray-400">加入我们的电报群交流讨论</p>
+                                <a href="https://t.me/vipgzs51" target="_blank" rel="noopener noreferrer" class="text-primary hover:text-primary/80 mt-1 inline-block hover:underline flex items-center gap-1">
+                                    @vipgzs51 <i class="fa fa-external-link text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-darker p-6 rounded-xl border border-gray-800">
+                        <h3 class="font-semibold mb-4">业务介绍</h3>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">代币开发</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">白皮书撰写</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">官网搭建</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">PPT制作</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">MG动画制作</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">推广视频制作</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">海内外媒体宣发</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">钱包平台资料上传</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">推特号出售</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">推特增粉</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">电报/微信炸群</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">老照片修复</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">壁纸制作</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">头像制作</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">LOGO制作</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">DeFi产品开发</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">智能合约开发</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">社区运营</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <i class="fa fa-check text-primary"></i>
+                                <span class="text-gray-300">安全审计</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="bg-darker rounded-xl border border-gray-800 p-8">
+                        <h3 class="text-2xl font-semibold mb-6">发送咨询</h3>
+                        <form>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                                <div>
+                                    <label for="name" class="block text-gray-400 mb-2">姓名</label>
+                                    <input type="text" id="name" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="您的姓名">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-400 mb-2">邮箱</label>
+                                    <input type="email" id="email" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="您的邮箱">
+                                </div>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="service" class="block text-gray-400 mb-2">服务类型</label>
+                                <select id="service" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors">
+                                    <option value="">请选择服务类型</option>
+                                    <option value="token">代币开发</option>
+                                    <option value="defi">DeFi产品开发</option>
+                                    <option value="community">社区运营</option>
+                                    <option value="audit">安全审计</option>
+                                    <option value="license">牌照代办</option>
+                                    <option value="recovery">资产找回</option>
+                                    <option value="media">媒体宣传</option>
+                                    <option value="design">设计服务</option>
+                                    <option value="other">其他服务</option>
+                                </select>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <label for="message" class="block text-gray-400 mb-2">咨询内容</label>
+                                <textarea id="message" rows="5" class="w-full bg-dark border border-gray-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors" placeholder="请详细描述您的需求..."></textarea>
+                            </div>
+                            
+                            <button type="submit" class="w-full bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-lg transition-all hover:shadow-lg hover:shadow-primary/20">
+                                发送消息
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-darker border-t border-gray-800 pt-16 pb-8">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <div>
+                    <a href="#" class="flex items-center space-x-2 mb-6 logo-hover">
+                        <img src="https://p9-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/b26fcc40b26d41319ec28388f0818d83.png~tplv-a9rns2rl98-24:720:720.png?rk3s=1fb89129&x-expires=1758599086&x-signature=%2Bes1exG9BHQpxCab09ET6Pz76BY%3D" 
+                             alt="五一工作室LOGO" 
+                             class="w-12 h-12 rounded-lg object-contain">
+                        <span class="text-white font-bold text-xl tracking-wide">五一工作室</span>
+                    </a>
+                    <p class="text-gray-400 mb-6">专业的加密货币技术服务团队，提供全方位区块链解决方案，助您在加密货币领域把握机遇。
